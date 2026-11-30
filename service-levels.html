@@ -5,103 +5,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Level Agreement & Transparency | Transparency Medical Billing</title>
 
-    <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Custom styles specifically for this page's tables and report card -->
     <style>
-        .transparency-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-        .transparency-table th, .transparency-table td {
-            padding: 15px 20px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        .transparency-table th {
-            background-color: var(--navy);
-            color: white;
-            font-weight: 600;
-            font-family: var(--body-font);
-        }
-        .transparency-table tr:last-child td {
-            border-bottom: none;
-        }
-        .transparency-table tr:nth-child(even) {
-            background-color: var(--background);
-        }
-        .transparency-table td:first-child {
-            font-weight: 700;
-            color: var(--teal);
-            width: 100px;
+        /* =========================
+           EMBEDDED CSS TO FIX THE PAGE
+        ========================= */
+        :root {
+            --navy: #142d3d;
+            --navy-light: #1e4051;
+            --teal: #168f88;
+            --teal-light: #e7f4f2;
+            --white: #ffffff;
+            --background: #f7f9f9;
+            --text: #354752;
+            --muted: #74838b;
+            --border: #e5ebed;
+            --shadow: 0 12px 35px rgba(20, 45, 61, 0.07);
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'DM Sans', sans-serif;
         }
 
-        /* Styling for the Sample Report Card */
-        .sample-report-box {
-            background: var(--navy);
-            color: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
         }
-        .sample-report-box::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(22, 143, 136, 0.15) 0%, transparent 60%);
-            z-index: 1;
-        }
+
+        a { text-decoration: none; color: inherit; }
+        button { font: inherit; cursor: pointer; }
+        .container { width: min(1160px, 90%); margin: auto; }
+        h1, h2, h3 { font-family: var(--heading-font); line-height: 1.25; }
+        .section { padding: 100px 0; }
+
+        /* HEADER */
+        .header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--border); transition: box-shadow 0.3s ease; }
+        .header.scrolled { box-shadow: 0 5px 20px rgba(20, 45, 61, 0.08); }
+        .nav-container { min-height: 82px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        
+        /* Fixes broken logo size */
+        .logo img { height: 55px; width: 55px; object-fit: contain; border-radius: 4px; background-color: var(--navy); color: transparent; }
+        
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-text strong { font-family: var(--heading-font); font-size: 1.3rem; color: var(--navy); letter-spacing: -0.5px; }
+        .logo-text span { font-size: 0.75rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--navy); transition: color 0.2s; }
+        .nav-links a:hover { color: var(--teal); }
+        .nav-links .nav-contact { color: white; background: var(--teal); padding: 11px 21px; border-radius: 6px; }
+        .nav-links .nav-contact:hover { background: var(--navy); color: white; }
+        .menu-toggle { display: none; border: 0; background: none; color: var(--navy); font-size: 1.5rem; }
+
+        /* MAIN CONTENT STYLES */
+        .text-card { background: rgba(255, 255, 255, 0.95); padding: 45px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .custom-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+        .custom-list li { display: flex; align-items: flex-start; gap: 15px; color: var(--text); font-size: 1.05rem; }
+        .custom-list li i { color: var(--teal); font-size: 1.2rem; margin-top: 4px; }
+        .custom-list li strong { color: var(--navy); }
+        
+        .transparency-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .transparency-table th, .transparency-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+        .transparency-table th { background-color: var(--navy); color: white; font-weight: 600; font-family: var(--body-font); }
+        .transparency-table tr:last-child td { border-bottom: none; }
+        .transparency-table tr:nth-child(even) { background-color: var(--background); }
+        .transparency-table td:first-child { font-weight: 700; color: var(--teal); width: 100px; }
+
+        .sample-report-box { background: var(--navy); color: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+        .sample-report-box::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(22, 143, 136, 0.15) 0%, transparent 60%); z-index: 1; }
         .sample-report-box > * { position: relative; z-index: 2; }
-        .sample-report-box h4 {
-            color: var(--teal-light);
-            margin-bottom: 25px;
-            font-size: 1.3rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-        .report-line {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-size: 1.05rem;
-        }
+        .sample-report-box h4 { color: var(--teal-light); margin-bottom: 25px; font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .report-line { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 1.05rem; }
         .report-line span:first-child { color: #bdcbd2; }
         .report-line span:last-child { font-weight: 600; }
-        .report-total {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 20px;
-            margin-top: 20px;
-            font-size: 1.2rem;
-            color: var(--teal-light);
-        }
+        .report-total { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; font-size: 1.2rem; color: var(--teal-light); }
         
-        .value-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .value-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            font-size: 1.05rem;
-        }
-        .value-list li i {
-            color: var(--teal);
-            margin-top: 5px;
+        .value-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+        .value-list li { display: flex; align-items: flex-start; gap: 15px; font-size: 1.05rem; }
+        .value-list li i { color: var(--teal); margin-top: 5px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 14px 23px; border-radius: 6px; font-weight: 700; font-size: 0.94rem; cursor: pointer; transition: all 0.25s ease; border: none; }
+        .btn-primary { background: var(--teal); color: white; border: 1px solid var(--teal); }
+        .btn-primary:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-3px); }
+        .text-link { color: var(--teal); display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; }
+
+        /* FOOTER */
+        .footer { background: #102432; color: white; padding: 55px 0 25px; }
+        .footer-content { text-align: center; }
+        .footer-logo { display: inline-flex; align-items: center; gap: 12px; background: white; padding: 10px 20px; border-radius: 8px; margin-bottom: 15px; }
+        .footer-logo img { height: 50px; width: 50px; object-fit: contain; color: transparent; }
+        .footer-logo-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+        .footer-logo-text strong { font-family: var(--heading-font); font-size: 1.2rem; color: var(--navy); }
+        .footer-logo-text span { font-size: 0.7rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-content > p { color: #a8bac2; margin: 13px 0 35px; font-size: 0.9rem; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; justify-content: space-between; gap: 15px; color: #a8bac2; font-size: 0.82rem; }
+        .footer-bottom a { color: #75d3c9; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .section { padding: 70px 0; }
+            .nav-container { min-height: 72px; }
+            .logo img { height: 45px; width: 45px; }
+            .logo-text strong { font-size: 1.1rem; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; padding: 25px 5%; background: white; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; gap: 18px; }
+            .nav-links.active { display: flex; }
+            .nav-links .nav-contact { text-align: center; }
+            .footer-bottom { flex-direction: column; align-items: center; }
+            .text-card { padding: 25px; }
         }
     </style>
 </head>
@@ -124,6 +144,7 @@
             <nav class="nav-links" id="nav-links">
                 <a href="index.html#home">Home</a>
                 <a href="index.html#about">About Us</a>
+                <a href="catalogue.html">Catalogue</a> <!-- FIXED -->
                 <a href="index.html#services">Services</a>
                 <a href="index.html#why-us">Why Choose Us</a>
                 <a href="index.html#contact" class="nav-contact">Contact Us</a>
@@ -132,14 +153,14 @@
     </header>
 
     <!-- MAIN CONTENT: SERVICE LEVELS PAGE -->
-    <section class="section" style="padding-top: 150px; padding-bottom: 100px; background-color: var(--background); min-height: 80vh;">
+    <section class="section" style="padding-top: 150px; padding-bottom: 100px; background-image: linear-gradient(rgba(247, 249, 249, 0.95), rgba(247, 249, 249, 0.95)), url('logo.jpg'); background-size: cover; background-position: center; background-attachment: fixed; min-height: 80vh;">
         <div class="container">
             
             <!-- PAGE HEADER -->
-            <div class="section-heading" style="margin-bottom: 40px;">
-                <span class="section-label">OUR COMMITMENT TO YOU</span>
-                <h2>Transparency & Service Level Agreement</h2>
-                <p>Medical billing should never be a mystery. With us, you will always see your money clearly. We hold ourselves to strict timelines and absolute transparency.</p>
+            <div style="text-align: center; max-width: 660px; margin: 0 auto 40px auto;">
+                <span style="color: var(--teal); font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; display: block; margin-bottom: 10px;">OUR COMMITMENT TO YOU</span>
+                <h2 style="color: var(--navy); font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 15px;">Transparency & Service Level Agreement</h2>
+                <p style="color: var(--muted); font-size: 1.1rem;">Medical billing should never be a mystery. With us, you will always see your money clearly. We hold ourselves to strict timelines and absolute transparency.</p>
             </div>
 
             <!-- SECTION 1: SERVICE LEVELS & WORKING HOURS -->
@@ -150,7 +171,7 @@
                 
                 <ul class="custom-list" style="gap: 25px; margin-bottom: 40px;">
                     <li><i class="fa-solid fa-stopwatch" style="margin-top: 8px;"></i> <div><strong>Claims submitted:</strong> Within 24 hours of receipt of complete notes.</div></li>
-                    <li><i class="fa-solid fa-stopwatch" style="margin-top: 8px;"></i> <div><strong>Rejections actioned:</strong> Within 30 days.</div></li>
+                    <li><i class="fa-solid fa-stopwatch" style="margin-top: 8px;"></i> <div><strong>Rejections are actioned within 30 days.</strong></div></li>
                     <li><i class="fa-solid fa-stopwatch" style="margin-top: 8px;"></i> <div><strong>Patient queries answered:</strong> Within 24 working hours.</div></li>
                     <li><i class="fa-solid fa-stopwatch" style="margin-top: 8px;"></i> <div><strong>Monthly reports delivered:</strong> By the 7th working day of the following month.</div></li>
                 </ul>
@@ -249,7 +270,7 @@
                 </div>
             </div>
 
-            <!-- SECTION 4: SAMPLE MONTHLY REPORT (Centered & Clean) -->
+            <!-- SECTION 4: SAMPLE MONTHLY REPORT -->
             <div style="max-width: 800px; margin: 0 auto 50px auto;">
                 <div style="text-align: center; margin-bottom: 30px;">
                     <h3 style="color: var(--navy); font-size: 1.5rem; margin-bottom: 10px;">
@@ -275,19 +296,19 @@
                     </div>
                     <div class="report-line">
                         <span>Total Billed:</span>
-                        <span>R250,000.00</span>
+                        <span>######</span>
                     </div>
                     <div class="report-line">
                         <span>Total Collected:</span>
-                        <span>R210,000.00</span>
+                        <span>######</span>
                     </div>
                     <div class="report-line">
                         <span>Outstanding:</span>
-                        <span>R145,000.00</span>
+                        <span>######</span>
                     </div>
                     <div class="report-line report-total">
-                        <span>Bureau Fee (6%):</span>
-                        <span>R12,600.00</span>
+                        <span>Bureau Fee (#%):</span>
+                        <span>######</span>
                     </div>
                 </div>
             </div>
@@ -295,7 +316,7 @@
             <!-- SECTION 5: WHY TRANSPARENCY MATTERS -->
             <div class="text-card" style="max-width: 900px; margin: 0 auto 50px auto; background: white;">
                 <h3 style="color: var(--navy); margin-bottom: 25px; font-size: 1.5rem;">
-                    <i class="fa-solid fa-lightbulb" style="color: var(--teal); margin-right: 10px;"></i> Why Transparency Matters For Your Practice
+                    <i class="fa-solid fa-lightbulb" style="color: var(--teal); margin-right: 10px;"></i> Why Transparency Medical Billing Matters
                 </h3>
                 
                 <ul class="value-list">
@@ -309,9 +330,9 @@
 
             <!-- PAGE CALL TO ACTION -->
             <div style="text-align: center;">
-                <a href="index.html#contact" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">Request A Free Billing Assessment</a>
+                <a href="index.html#contact" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem; background: var(--teal); color: white;">Request A Free Billing Assessment</a>
                 <br><br>
-                <a href="index.html" class="text-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+                <a href="index.html" class="text-link" style="color: var(--teal);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
             </div>
 
         </div>

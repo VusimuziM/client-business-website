@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Catalogue | Transparency Medical Billing</title> <!-- FIXED -->
+    <meta name="description" content="Explore our transparent medical billing packages, pricing, and service catalogue.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           EMBEDDED CSS TO FIX THE PAGE
+        ========================= */
+        :root {
+            --navy: #142d3d;
+            --navy-light: #1e4051;
+            --teal: #168f88;
+            --teal-light: #e7f4f2;
+            --white: #ffffff;
+            --background: #f7f9f9;
+            --text: #354752;
+            --muted: #74838b;
+            --border: #e5ebed;
+            --shadow: 0 12px 35px rgba(20, 45, 61, 0.07);
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button { font: inherit; cursor: pointer; }
+        .container { width: min(1160px, 90%); margin: auto; }
+        
+        /* HEADER */
+        .header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--border); transition: box-shadow 0.3s ease; }
+        .header.scrolled { box-shadow: 0 5px 20px rgba(20, 45, 61, 0.08); }
+        .nav-container { min-height: 82px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        
+        /* This forces the logo to stay small */
+        .logo img { height: 55px; width: 55px; object-fit: contain; border-radius: 4px; background-color: var(--navy); color: transparent; }
+        
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-text strong { font-family: var(--heading-font); font-size: 1.3rem; color: var(--navy); letter-spacing: -0.5px; }
+        .logo-text span { font-size: 0.75rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--navy); transition: color 0.2s; }
+        .nav-links a:hover { color: var(--teal); }
+        .nav-links .nav-contact { color: white; background: var(--teal); padding: 11px 21px; border-radius: 6px; }
+        .nav-links .nav-contact:hover { background: var(--navy); color: white; }
+        .menu-toggle { display: none; border: 0; background: none; color: var(--navy); font-size: 1.5rem; }
+
+        /* CATALOG GRID SECTION */
+        .catalog-grid-section {
+            background-image: linear-gradient(rgba(247, 249, 249, 0.95), rgba(247, 249, 249, 0.95)), url('logo.jpg');
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: scroll; 
+            padding: 120px 0 100px 0; /* Added padding-top to clear the sticky header */
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .catalog-img-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(20, 45, 61, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--white);
+            border: 2px solid transparent;
+        }
+
+        .catalog-img-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(20, 45, 61, 0.15);
+            border-color: var(--teal);
+        }
+
+        .catalog-img-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* FOOTER */
+        .footer { background: #102432; color: white; padding: 55px 0 25px; }
+        .footer-content { text-align: center; }
+        .footer-logo { display: inline-flex; align-items: center; gap: 12px; background: white; padding: 10px 20px; border-radius: 8px; margin-bottom: 15px; }
+        .footer-logo img { height: 50px; width: 50px; object-fit: contain; color: transparent; }
+        .footer-logo-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+        .footer-logo-text strong { font-family: var(--heading-font); font-size: 1.2rem; color: var(--navy); }
+        .footer-logo-text span { font-size: 0.7rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-content > p { color: #a8bac2; margin: 13px 0 35px; font-size: 0.9rem; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; justify-content: space-between; gap: 15px; color: #a8bac2; font-size: 0.82rem; }
+        .footer-bottom a { color: #75d3c9; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 680px) {
+            .nav-container { min-height: 72px; }
+            .logo img { height: 45px; width: 45px; }
+            .logo-text strong { font-size: 1.1rem; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; padding: 25px 5%; background: white; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; gap: 18px; }
+            .nav-links.active { display: flex; }
+            .nav-links .nav-contact { text-align: center; }
+            .catalog-grid { grid-template-columns: 1fr; }
+            .catalog-grid-section { padding: 100px 0 60px 0; }
+            .footer-bottom { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.jpg" alt="TM Billing Logo">
+                <div class="logo-text">
+                    <strong>Transparency</strong>
+                    <span>Medical Billing</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About Us</a>
+                <a href="catalogue.html" class="nav-contact">Catalogue</a> <!-- FIXED -->
+                <a href="index.html#services">Services</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CATALOGUE GRID SECTION (Only the images) -->
+    <section class="catalog-grid-section">
+        <div class="container">
+            <div class="catalog-grid">
+                
+                <div class="catalog-img-card">
+                    <img src="collections.jpg" alt="Medical Aid & Patient Collections">
+                </div>
+
+                <div class="catalog-img-card">
+                    <img src="coding.jpg" alt="Coding & Claiming">
+                </div>
+
+                <div class="catalog-img-card">
+                    <img src="verification.jpg" alt="Benefit Verification & Authorisation">
+                </div>
+
+                <div class="catalog-img-card">
+                    <img src="billing.jpg" alt="Full Medical Billing Service">
+                </div>
+
+                <div class="catalog-img-card">
+                    <img src="reporting.jpg" alt="Monthly Reporting & Reconciliation">
+                </div>
+
+                <div class="catalog-img-card">
+                    <img src="rejection.jpg" alt="Rejection Management">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="footer-logo">
+                <img src="logo.jpg" alt="TM Billing Logo">
+                <div class="footer-logo-text">
+                    <strong>Transparency</strong>
+                    <span>Medical Billing</span>
+                </div>
+            </a>
+            <p>Professional Medical Billing Accounting Bureau.</p>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Transparency Medical Billing. All rights reserved.</span>
+                <a href="#">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+        const menuIcon = menuToggle.querySelector("i");
+        const header = document.getElementById("header");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
+            menuIcon.classList.toggle("fa-bars", !isOpen);
+            menuIcon.classList.toggle("fa-xmark", isOpen);
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuIcon.classList.remove("fa-xmark");
+                menuIcon.classList.add("fa-bars");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        window.addEventListener("scroll", () => {
+            header.classList.toggle("scrolled", window.scrollY > 20);
+        });
+    </script>
+
+</body>
+</html>
